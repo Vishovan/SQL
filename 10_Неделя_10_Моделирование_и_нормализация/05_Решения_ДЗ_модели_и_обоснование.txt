@@ -1,0 +1,89 @@
+-- Извлечённые модели и обоснования из выполненного ДЗ (Неделя 10 — Нормализация БД)
+
+-- Ячейка 6 (### Задача 1. Комплекты оборудования: от списков к 2НФ (баллы: 3))
+%%rel_model_build cell_1_1
+# Измени модель и выполни ячейку
+kit:Справочник комплектов(kit_id:INT(PK), kit_name:TEXT)
+component:Справочник оборудования(component_id:INT(PK), component_name:TEXT)
+kit_component:Состав комплектов(kit_id:INT(PK), component_id:INT(PK), quantity:INT, FK(kit_id|kit|kit_id), FK(component_id|component|component_id))
+
+-- Ячейка 7 (### Задача 1. Комплекты оборудования: от списков к 2НФ (баллы: 3))
+%%rel_model_build_submit cell_1_2
+# Измени модель и выполни ячейку
+-- kit: первичный ключ не указан.
+-- component: первичный ключ не указан.
+-- kit_component: первичный ключ не указан.
+
+kit:Справочник комплектов(kit_id:INT(PK), kit_name:TEXT)
+component:Справочник оборудования(component_id:INT(PK), component_name:TEXT)
+kit_component:Состав комплектов(kit_id:INT(PK), component_id:INT(PK), quantity:INT, FK(kit_id|kit|kit_id), FK(component_id|component|component_id))
+
+-- Ячейка 8 (### Задача 1. Комплекты оборудования: от списков к 2НФ (баллы: 3))
+%%text_draft cell_1_3
+# Введи текст для задачи 1. Обоснование ключей и нормализации
+# При выполнении данной ячейки текст сохранится
+
+Исходная таблица содержала списки в ячейках, что нарушало атомарность (1НФ). Для приведения ко 2НФ были устранены частичные зависимости:
+название комплекта зависело только от kit_id, а название оборудования — только от component_id. В результате выделены два справочника:
+kit с первичным ключом kit_id и component с первичным ключом component_id. Связь между ними реализована через таблицу kit_component,
+имеющую составной первичный ключ (kit_id, component_id), так как один вид оборудования входит в комплект только одной позицией.
+Атрибут quantity зависит от обоих полей составного ключа и не имеет частичных зависимостей. Технические идентификаторы не добавлялись.
+
+-- Ячейка 11 (### Задача 2. Пункты выдачи: устранение транзитивных зависимостей (баллы: 3))
+%%rel_model_build cell_2_1
+# Измени модель и выполни ячейку
+region:Регионы(region_id:INT(PK), region_name:TEXT)
+city:Города(city_id:INT(PK), city_name:TEXT, region_id:INT, FK(region_id|region|region_id))
+pickup_point:Пункты выдачи(point_id:INT(PK), street_address:TEXT, city_id:INT, FK(city_id|city|city_id))
+
+-- Ячейка 12 (### Задача 2. Пункты выдачи: устранение транзитивных зависимостей (баллы: 3))
+%%rel_model_build_submit cell_2_2
+# Измени модель и выполни ячейку
+region:Регионы(region_id:INT(PK), region_name:TEXT)
+city:Города(city_id:INT(PK), city_name:TEXT, region_id:INT, FK(region_id|region|region_id))
+pickup_point:Пункты выдачи(point_id:INT(PK), street_address:TEXT, city_id:INT, FK(city_id|city|city_id))
+
+-- Ячейка 13 (### Задача 2. Пункты выдачи: устранение транзитивных зависимостей (баллы: 3))
+%%text_draft cell_2_3
+# Введи текст для задачи 2. Обоснование ключей и нормализации
+# При выполнении данной ячейки текст сохранится
+
+В исходном отношении существовали зависимости: point_id определял street_address, city_id, city_name, region_id и region_name, при этом city_id
+определял city_name и region_id, а region_id определял region_name. Наличие зависимостей point_id -> city_id -> region_id и point_id -> city_id -> city_name
+создавало транзитивные зависимости неключевых атрибутов от первичного ключа point_id, а также приводило к аномалиям обновления и вставки
+(нельзя было зарегистрировать город без пункта выдачи, а при изменении названия города часть пунктов могла остаться со старым названием).
+    Для приведения к 3НФ отношение было декомпозировано на три таблицы с простыми первичными ключами, при этом атомарные атрибуты уже находились в 1НФ,
+а частичные зависимости отсутствовали, так как ключи простые. В таблице region первичным ключом является region_id, и атрибут region_name зависит только от него
+(одинаковые названия регионов при разных ID допустимы). В таблице city первичный ключ city_id, от которого зависят city_name и внешний ключ region_id,
+что позволяет зарегистрировать город в справочнике до открытия пунктов выдачи и переименовывать его в одной записи. В таблице pickup_point первичный ключ
+point_id, от которого напрямую зависят street_address и внешний ключ city_id, при этом разные пункты в одном городе различаются по уникальному point_id.
+    В итоге каждый неключевой атрибут в каждой таблице зависит непосредственно от первичного ключа своей таблицы и не зависит транзитивно от других неключевых атрибутов, поэтому модель соответствует 3НФ, а технические ключи не добавлялись.
+
+-- Ячейка 16 (### Задача 3. Участие в проектах: модель в 3НФ (баллы: 4))
+%%rel_model_build cell_3_1
+# Измени модель и выполни ячейку
+client:Заказчики(client_id:INT(PK), client_name:TEXT)
+employee:Сотрудники(employee_id:INT(PK), employee_name:TEXT)
+project:Проекты(project_id:INT(PK), project_name:TEXT, client_id:INT, FK(client_id|client|client_id))
+project_participation:Участие в проектах(project_id:INT(PK), employee_id:INT(PK), planned_hours:INT, FK(project_id|project|project_id), FK(employee_id|employee|employee_id))
+
+-- Ячейка 17 (### Задача 3. Участие в проектах: модель в 3НФ (баллы: 4))
+%%rel_model_build_submit cell_3_2
+# Измени модель и выполни ячейку
+client:Заказчики(client_id:INT(PK), client_name:TEXT)
+employee:Сотрудники(employee_id:INT(PK), employee_name:TEXT)
+project:Проекты(project_id:INT(PK), project_name:TEXT, client_id:INT, FK(client_id|client|client_id))
+project_participation:Участие в проектах(project_id:INT(PK), employee_id:INT(PK), planned_hours:INT, FK(project_id|project|project_id), FK(employee_id|employee|employee_id))
+
+-- Ячейка 18 (### Задача 3. Участие в проектах: модель в 3НФ (баллы: 4))
+%%text_draft cell_3_3
+# Введи текст для задачи 3. Обоснование ключей и нормализации
+# При выполнении данной ячейки текст сохранится
+
+Исходное отношение имело составной ключ (project_id, employee_id). При этом атрибуты project_name и client_id зависели только от project_id, employee_name — только от employee_id, а client_name — от client_id.
+Это создавало частичные и транзитивные зависимости, приводило к дублированию данных и аномалиям при вставке (нельзя было добавить проект или сотрудника без назначения) и обновлении.
+Для приведения к 3НФ схема разделена на четыре таблицы.
+Справочник client с ключом client_id хранит название заказчика. Справочник employee с ключом employee_id хранит имя сотрудника.
+В таблице project ключ project_id определяет название проекта и ссылку на заказчика (client_id).
+В таблице project_participation составной первичный ключ (project_id, employee_id) однозначно определяет количество часов (planned_hours).
+В результате все частичные и транзитивные зависимости устранены, модель соответствует 3НФ, а технические идентификаторы не добавлялись.

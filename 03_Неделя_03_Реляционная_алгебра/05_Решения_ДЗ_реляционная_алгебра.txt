@@ -1,0 +1,68 @@
+-- Извлечённые решения ДЗ (Неделя 03 — Реляционная алгебра)
+
+-- Ячейка 7 (### Задача 1. Свободные номера подходящей категории (баллы: 2.5))
+# Открой конструктор, собери выражение и скопируй его в ячейку-калькулятор ниже.
+show_relational_algebra_builder()
+
+-- Ячейка 8 (### Задача 1. Свободные номера подходящей категории (баллы: 2.5))
+%%relational_algebra cell_1_1
+# Выполни выражение реляционной алгебры. Черновик выражения
+Suitable ← σnightPrice<2000 ∨ (nightPrice>8000 ∧ seaView=1) (Room ⨝ RoomType)
+Busy ← πrid (σisFinished=0 (Stay))
+# Найди свободные rid и соедини их с Suitable
+
+-- Ячейка 9 (### Задача 1. Свободные номера подходящей категории (баллы: 2.5))
+%%relational_algebra_submit cell_1_2
+# Отправь выражение реляционной алгебры на проверку. Выражение на проверку
+
+
+π rid, Number, rtName, nightPrice, seaView (
+    σ nightPrice < 2000 or (nightPrice > 8000 and seaView = 1) (
+        (Room ⨝ RoomType) ⨝ ( π rid (Room) - π rid (σ isFinished = 0 (Stay)) )
+    )
+)
+
+-- Ячейка 12 (### Задача 2. Гости только категории Standard single (баллы: 2.5))
+# Открой конструктор, собери выражение и скопируй его в ячейку-калькулятор ниже.
+show_relational_algebra_builder()
+
+-- Ячейка 13 (### Задача 2. Гости только категории Standard single (баллы: 2.5))
+%%relational_algebra cell_2_1
+# Выполни выражение реляционной алгебры. Черновик выражения
+Single ← πgid (Stay ⨝ Room ⨝ σrtName='Standard single' (RoomType))
+Other ← πgid (Stay ⨝ Room ⨝ σrtName!='Standard single' (RoomType))
+# Вычти Other из Single и соедини результат с Guest
+
+-- Ячейка 14 (### Задача 2. Гости только категории Standard single (баллы: 2.5))
+%%relational_algebra_submit cell_2_2
+# Отправь выражение реляционной алгебры на проверку. Выражение на проверку
+
+-- Ячейка 17 (### Задача 3. Повторные проживания гостя в одном номере (баллы: 2.5))
+# Открой конструктор, собери выражение и скопируй его в ячейку-калькулятор ниже.
+show_relational_algebra_builder()
+
+-- Ячейка 18 (### Задача 3. Повторные проживания гостя в одном номере (баллы: 2.5))
+%%relational_algebra cell_3_1
+# Выполни выражение реляционной алгебры. Черновик выражения
+A ← πgid, rid, sid (Stay)
+B ← πgid, rid, sid (Stay)
+A ⨝[A.gid=B.gid] B
+
+-- Ячейка 19 (### Задача 3. Повторные проживания гостя в одном номере (баллы: 2.5))
+%%relational_algebra_submit cell_3_2
+# Отправь выражение реляционной алгебры на проверку. Выражение на проверку
+
+-- Ячейка 22 (### Задача 4. Переход из Luxury double в Standard double (баллы: 2.5))
+# Открой конструктор, собери выражение и скопируй его в ячейку-калькулятор ниже.
+show_relational_algebra_builder()
+
+-- Ячейка 23 (### Задача 4. Переход из Luxury double в Standard double (баллы: 2.5))
+%%relational_algebra cell_4_1
+# Выполни выражение реляционной алгебры. Черновик выражения
+Luxury ← πgid, start (σrtName='Luxury double' (Stay ⨝ Room ⨝ RoomType))
+Standard ← πgid, start (σrtName='Standard double' (Stay ⨝ Room ⨝ RoomType))
+# Соедини Luxury, Standard и Guest, затем оставь gName и email
+
+-- Ячейка 24 (### Задача 4. Переход из Luxury double в Standard double (баллы: 2.5))
+%%relational_algebra_submit cell_4_2
+# Отправь выражение реляционной алгебры на проверку. Выражение на проверку

@@ -1,0 +1,322 @@
+[
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_01_Семинар",
+    "material_id": "sqldb_an26_intro_p",
+    "material_name": "Введение в базы данных и SQL",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_01_Лонгрид",
+    "material_id": "sqldb_an26_intro_longread",
+    "material_name": "Введение в базы данных и SQL",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_01_ДЗ",
+    "material_id": "sqldb_an26_intro_homework",
+    "material_name": "Введение в базы данных и SQL",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_01_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_intro_homework_MY",
+    "material_name": "Введение в базы данных и SQL",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_02_Лонгрид",
+    "material_id": "sqldb_an26_sql_basics_longread",
+    "material_name": "Разработка запросов к одной таблице",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_02_Семинар",
+    "material_id": "sqldb_an26_single_table_p",
+    "material_name": "Разработка запросов к одной таблице",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_02_ДЗ",
+    "material_id": "sqldb_an26_single_table_hw",
+    "material_name": "Разработка запросов к одной таблице",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_02_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_single_table_hw_MY",
+    "material_name": "Разработка запросов к одной таблице",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_03_Семинар",
+    "material_id": "sqldb_an26_relational_algebra_p",
+    "material_name": "Реляционная алгебра и построение запросов",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_03_ДЗ",
+    "material_id": "sqldb_an26_relational_algebra_hw",
+    "material_name": "Реляционная алгебра",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_03_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_relational_algebra_hw_MY",
+    "material_name": "Реляционная алгебра",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_04_Семинар",
+    "material_id": "sqldb_an26_aggr_p",
+    "material_name": "Агрегация и группировка в SQL",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_04_ДЗ",
+    "material_id": "sqldb_an26_aggr_hw",
+    "material_name": "Агрегация и группировка в SQL",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_04_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_aggr_hw_MY",
+    "material_name": "Агрегация и группировка в SQL",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_04_Лонгрид",
+    "material_id": "sqldb_an26_sql_aggregation_longread",
+    "material_name": "Агрегация и группировка в SQL",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_05_Лонгрид",
+    "material_id": "sqldb_an26_sql_joins_longread",
+    "material_name": "Соединение данных при помощи JOIN",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_05_Семинар",
+    "material_id": "sqldb_an26_join_p",
+    "material_name": "Соединение данных при помощи JOIN",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_05_ДЗ",
+    "material_id": "sqldb_an26_join_hw",
+    "material_name": "Соединение данных при помощи JOIN",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_05_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_join_hw_MY",
+    "material_name": "Соединение данных при помощи JOIN",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_06_Лонгрид",
+    "material_id": "sqldb_an26_sql_sets_subqueries_longread",
+    "material_name": "Операции над множествами и подзапросы в SQL",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_06_Семинар_sqldb_an26_union_sq_p",
+    "material_id": "sqldb_an26_union_sq_p",
+    "material_name": "Операции над множествами. Подзапросы в условии поиска",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_06_Семинар_РЕШЕНИЕ_sqldb_an26_union_sq_p",
+    "material_id": "sqldb_an26_union_sq_p_MY",
+    "material_name": "Операции над множествами. Подзапросы в условии поиска",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_06_ДЗ",
+    "material_id": "sqldb_an26_union_sq_hw",
+    "material_name": "Операции над множествами. Подзапросы в условии поиска.",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_06_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_union_sq_hw_MY",
+    "material_name": "Операции над множествами. Подзапросы в условии поиска.",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_07_Лонгрид",
+    "material_id": "sqldb_an26_sql_window_functions_1_longread",
+    "material_name": "Оконные функции: агрегаты, PARTITION BY, ORDER BY, LAG и LEAD",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_07_Семинар",
+    "material_id": "sqldb_an26_wf_1_p",
+    "material_name": "Оконные функции. Часть 1",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_07_ДЗ",
+    "material_id": "sqldb_an26_wf_1_hw",
+    "material_name": "Оконные функции. Часть 1.",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_07_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_wf_1_hw_MY",
+    "material_name": "Оконные функции. Часть 1.",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_08_Лонгрид",
+    "material_id": "sqldb_an26_sql_window_functions_2_longread",
+    "material_name": "Оконные функции: ранжирование, рамки окна и FIRST/LAST/NTH_VALUE",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_08_Семинар",
+    "material_id": "sqldb_an26_wf_2_p",
+    "material_name": "Оконные функции. Часть 2",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_08_ДЗ",
+    "material_id": "sqldb_an26_wf_2_hw",
+    "material_name": "Оконные функции. Часть 2",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_08_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_wf_2_hw_MY",
+    "material_name": "Оконные функции. Часть 2",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_09_Лонгрид",
+    "material_id": "sqldb_an26_ddl_dml_longread",
+    "material_name": "Введение в DDL и DML",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_09_Семинар",
+    "material_id": "sqldb_an26_ddl_dml_p",
+    "material_name": "Введение в DDL и DML",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_09_ДЗ",
+    "material_id": "sqldb_an26_ddl_dml_hw",
+    "material_name": "Введение в DDL и DML",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": true,
+    "homework_submitted": true,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_09_ДЗ_РЕШЕНИЕ",
+    "material_id": "sqldb_an26_ddl_dml_hw_MY",
+    "material_name": "Введение в DDL и DML",
+    "material_type": "homework"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_10_Лонгрид_часть_1",
+    "material_id": "sqldb_an26_11_sql_data_modeling_part1_longread",
+    "material_name": "Моделирование данных. Часть 1",
+    "material_type": "longread"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_10_Семинар",
+    "material_id": "sqldb_an26_online_design_1_p",
+    "material_name": "Нормализация: от исходных данных к структуре БД",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Неделя_11_Семинар",
+    "material_id": "sqldb_an26_online_design_2_p",
+    "material_name": "Моделирование данных",
+    "material_type": "practice"
+  },
+  {
+    "homework_submission_enabled": false,
+    "homework_submitted": false,
+    "material_file_name": "Управление_данными_(SQL_+_БД)_Проекты_Работа над проектом в общей БД",
+    "material_id": "sqldb_an26_online_postgres_team",
+    "material_name": "Работа над проектом в общей БД",
+    "material_type": "homework"
+  }
+]

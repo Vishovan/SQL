@@ -1,0 +1,181 @@
+[
+  {
+    "idx": 1,
+    "outputTexts": [],
+    "source": "# Семинар по теме Операции над множествами. Подзапросы в условии поиска\n\n**Практическое занятие**\n\nВыполняй задачи по порядку. Если не получается участвовать в семинаре, материал можно пройти самостоятельно.\n\n\nСеминар по операциям над множествами и подзапросам в условии поиска.\n\n\nПараметры подключения к PostgreSQL записываются в `config.yaml`, который можно получить через XLMS.\n\nУ каждого студента есть собственная схема в учебной базе данных. Её имя совпадает с логином подключения.\n\nСхема с общими таблицами называется `sql_db` и используется в ноутбуке по умолчанию.\n\nОписание таблиц и схема доступны в репозитории датасетов XLMS.",
+    "type": "markdown"
+  },
+  {
+    "exec": 1,
+    "idx": 2,
+    "outputTexts": [
+      "Python готов. Пользователь: d.vishovan@innopolis.university\nВы вошли под именем d.vishovan@innopolis.university\n"
+    ],
+    "source": "import os, sys, importlib\nfrom pathlib import Path\nfrom js import location\nfrom pyodide.http import pyfetch\nimport piplite\nawait piplite.install([\"pandas\", \"sqlalchemy\", \"requests\", \"pyyaml\", \"pyodide-http\", \"jinja2\", \"ipywidgets==8.1.9\"])\nimport pyodide_http\npyodide_http.patch_all()\n\nsession_response = await pyfetch(\"/lab/api/session\", credentials=\"include\")\nif session_response.status != 200:\n    raise RuntimeError(\"Войдите снова через меню File → Войти снова\")\nsession = await session_response.json()\nos.environ[\"XLMS_RUNTIME\"] = \"jupyterlite\"\nos.environ[\"JUPYTERHUB_API_TOKEN\"] = session[\"api_token\"]\nos.environ[\"XLMS_BACKEND_URL\"] = str(location.origin) + session[\"backend_url\"]\nruntime_dir = Path(\"/tmp/xlms\")\nruntime_dir.mkdir(parents=True, exist_ok=True)\nfor name in (\"lite_client.py\", \"helper.py\"):\n    response = await pyfetch(\"/lab/\" + name, credentials=\"include\", cache=\"no-store\")\n    if response.status != 200:\n        raise RuntimeError(\"Не удалось загрузить модуль \" + name)\n    (runtime_dir / name).write_bytes(await response.bytes())\nif str(runtime_dir) not in sys.path:\n    sys.path.insert(0, str(runtime_dir))\nimportlib.invalidate_caches()\nfrom helper import *\nrunner.set_url(os.environ[\"XLMS_BACKEND_URL\"])\nrunner.reload_config()\nprint(\"Python готов. Пользователь:\", session[\"email\"])\nurl = os.environ[\"XLMS_BACKEND_URL\"]\nfrom helper import *;runner.set_url(url);runner.logon();schema_name = runner.user_schema\nrunner.course = 'sql'\nrunner.material( 'sqldb_an26_union_sq_p', course_launch='dbsql_an_onl_26_fall')",
+    "type": "code"
+  },
+  {
+    "idx": 4,
+    "outputTexts": [],
+    "source": "### Задача 1. Формирование полного списка клиентов с указанием типа активности (баллы: 2)\n_БД: SHOP_\n\nБизнес-цель: найти клиентов с недавней активностью. \n\n**Что требуется в ответе**\n\nНапиши запрос, который для каждого клиента найдёт последнюю покупку и последний отзыв.\nИтоговый результат нужно ограничить, чтобы он содержал не более 30 строк. \n\n\nОтвет должен содержать колонки:\n- **customer_id** — ключ клиента;\n- **activity_dt** — дата последней активности. Order_date для заказов или created_at для отзывов;\n- **activity_type** — тип активности, варианты значений которого приведены ниже:\n    - 'покупка' — обозначение покупки;\n    - 'отзыв' — обозначение отзыва.\n\n  \nНужно отсортировать результат по идентификатору клиента и по типу активности по возрастанию. Запрос должен возвращать не более 30 строк.\n\n**Подсказка:** используй `DISTINCT ON(выражение)` для лёгкого поиска последней активности по заказам или отзывам.\n\n\nВыведи столбцы в указанном порядке.\n\nИспользуй таблицы:\n- shop_reviews,\n- shop_orders.\n\n",
+    "type": "markdown"
+  },
+  {
+    "exec": null,
+    "idx": 5,
+    "outputTexts": [],
+    "source": "%%sql_query cell_1_1\n-- Задача 1. Ячейка 1. SQL-запрос (черновик). Соединение postgres \n\n",
+    "type": "code"
+  },
+  {
+    "exec": 2,
+    "idx": 6,
+    "outputTexts": [
+      "\n\n✅Результат совпадает с выводом эталонного решения!✅\n\n",
+      "display_data"
+    ],
+    "source": "%%sql_query_submit cell_1_2\n--Проверка запроса для задачи 1. SQL-запрос (на проверку)\n\nWITH last_order AS (\n    SELECT DISTINCT ON (customer_id)\n        customer_id,\n        order_date AS activity_dt,\n        'покупка' AS activity_type\n    FROM shop_orders\n    ORDER BY customer_id, order_date DESC\n),\nlast_review AS (\n    SELECT DISTINCT ON (customer_id)\n        customer_id,\n        created_at AS activity_dt,\n        'отзыв' AS activity_type\n    FROM shop_reviews\n    ORDER BY customer_id, created_at DESC\n)\nSELECT\n    customer_id,\n    activity_dt,\n    activity_type\nFROM (\n    SELECT * FROM last_order\n    UNION ALL\n    SELECT * FROM last_review\n) AS last_activity\nORDER BY\n    customer_id,\n    activity_type ASC\nLIMIT 30;",
+    "type": "code"
+  },
+  {
+    "idx": 7,
+    "outputTexts": [],
+    "source": "### Задача 2. Сравнение результатов двух запросов (баллы: 1)\n_БД: WORLD_\n\nС помощью SQL нужно показать, что приведённые ниже запросы возвращают одинаковый результат. Эти запросы были написаны для решения следующей задачи — найти страны и города, у которых совпадает название. Если для какой-либо страны существует город с таким же названием, то в итоговый список нужно добавить только одно название.\n\n```sql\n-- Запрос 1\nselect name\nfrom w_city c \nintersect\nselect name\nfrom w_country c2;\n\n-- Запрос 2\nselect distinct c.name\nfrom w_city c \n  join w_country c2 on c.name = c2.name\n```\n\n**Что требуется в ответе**\n\nНапиши один запрос, который сравнивает оба запроса и выясняет, что запрос №1 не содержит строк, отличных от результата запроса №2, и наоборот. \n\n**Подсказка:** нужно несколько раз применить `EXCEPT` и написать код таким образом, чтобы запрос возвращал 0 строк в случае совпадения двух запросов.\n\nОтвет должен содержать колонки:\n- **name** — название страны/города.\n\n\nВыведи столбцы в указанном порядке.\n\nИспользуй таблицы:\n- w_city;\n- w_country.\n\n",
+    "type": "markdown"
+  },
+  {
+    "exec": null,
+    "idx": 8,
+    "outputTexts": [],
+    "source": "%%sql_query cell_2_1\n-- Задача 2. Ячейка 1. SQL-запрос (черновик). Соединение postgres \n\n",
+    "type": "code"
+  },
+  {
+    "exec": 3,
+    "idx": 9,
+    "outputTexts": [
+      "\n\n✅Результат совпадает с выводом эталонного решения!✅\n\n",
+      "display_data"
+    ],
+    "source": "%%sql_query_submit cell_2_2\n--Проверка запроса для задачи 2. SQL-запрос (на проверку)\n\n(\n    (SELECT name FROM w_city\n     INTERSECT\n     SELECT name FROM w_country)\n    EXCEPT\n    (SELECT DISTINCT c.name\n     FROM w_city c\n     JOIN w_country c2 ON c.name = c2.name)\n)\nUNION ALL\n(\n    (SELECT DISTINCT c.name\n     FROM w_city c\n     JOIN w_country c2 ON c.name = c2.name)\n    EXCEPT\n    (SELECT name FROM w_city\n     INTERSECT\n     SELECT name FROM w_country)\n);",
+    "type": "code"
+  },
+  {
+    "idx": 10,
+    "outputTexts": [],
+    "source": "### Задача 3. Поиск стран с площадью более 80% от самой большой в регионе (баллы: 1)\n_БД: WORLD_\n\n**Условие задачи**\n\nНужно найти страны с площадью (surface_area), превышающей 80% от площади самой большой страны этого же региона.\n\n**Что требуется в ответе**\n\nОтвет должен содержать колонки:\n- **region** — регион страны;\n- **name** — название страны;\n- **population** — население страны.\n\n\nВыведи столбцы в указанном порядке.\n\nИспользуй таблицу `w_country`.\n\n",
+    "type": "markdown"
+  },
+  {
+    "exec": null,
+    "idx": 11,
+    "outputTexts": [],
+    "source": "%%sql_query cell_3_1\n-- Задача 3. Ячейка 1. SQL-запрос (черновик). Соединение postgres \n\n",
+    "type": "code"
+  },
+  {
+    "exec": 4,
+    "idx": 12,
+    "outputTexts": [
+      "\n\n✅Результат совпадает с выводом эталонного решения!✅\n\n",
+      "display_data"
+    ],
+    "source": "%%sql_query_submit cell_3_2\n--Проверка запроса для задачи 3. SQL-запрос (на проверку)\n\nSELECT\n    region,\n    name,\n    population\nFROM (\n    SELECT\n        region,\n        name,\n        population,\n        surface_area,\n        MAX(surface_area) OVER (PARTITION BY region) AS max_region_area\n    FROM w_country\n) AS t\nWHERE surface_area > 0.8 * max_region_area;",
+    "type": "code"
+  },
+  {
+    "idx": 13,
+    "outputTexts": [],
+    "source": "### Задача 4. Поиск городов, не являющихся столицами, с помощью NOT EXISTS (баллы: 1)\n_БД: WORLD_\n\n**Условие задачи**\n\nНужно найти города, которые НЕ являются столицами.\nРешить задачу можно тремя способами. \n\nВ этой задаче используй подход 1.\n* **Подход 1 — с помощью предиката NOT EXISTS (операция антисоединения, или ANTI JOIN).**\n* Подход 2 — с помощью предиката NOT IN (операция антисоединения, или ANTI JOIN).\n* Подход 3 — с помощью LEFT JOIN.\n\n\n**Что требуется в ответе**\n\nОтвет должен содержать колонки:\n- **id** — идентификатор города;\n- **name** — название города.\n\n\nВыведи столбцы в указанном порядке.\n\nИспользуй таблицы:\n- w_city;\n- w_country.\n\n",
+    "type": "markdown"
+  },
+  {
+    "exec": 5,
+    "idx": 14,
+    "outputTexts": [
+      "Показаны первые строки. Используйте LIMIT для большого результата.\n",
+      "    id              name\n0    2          Qandahar\n1    3             Herat\n2    4    Mazar-e-Sharif\n3    6         Rotterdam\n4    7              Haag\n5    8           Utrecht\n6    9         Eindhoven\n"
+    ],
+    "source": "%%sql_query cell_4_1\n-- Задача 4. Ячейка 1. SQL-запрос (черновик). Соединение postgres \n\nSELECT\n    c.id,\n    c.name\nFROM w_city c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM w_country co\n    WHERE co.capital = c.id\n)\nORDER BY c.id;",
+    "type": "code"
+  },
+  {
+    "exec": 6,
+    "idx": 15,
+    "outputTexts": [
+      "\n\n✅Результат совпадает с выводом эталонного решения!✅\n\n",
+      "display_data"
+    ],
+    "source": "%%sql_query_submit cell_4_2\n--Проверка запроса для задачи 4. SQL-запрос (на проверку)\n\nSELECT\n    c.id,\n    c.name\nFROM w_city c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM w_country co\n    WHERE co.capital = c.id\n)\nORDER BY c.id;",
+    "type": "code"
+  },
+  {
+    "idx": 16,
+    "outputTexts": [],
+    "source": "### Задача 5. Поиск городов, не являющихся столицами, с помощью NOT IN (баллы: 1)\n_БД: WORLD_\n\n**Условие задачи**\n\nНужно найти города, которые НЕ являются столицами.\nРешить задачу можно тремя способами. \n\nВ этой задаче используй подход 2.\n* Подход 1 — с помощью предиката NOT EXISTS (операция антисоединения, или ANTI JOIN).\n* **Подход 2 — с помощью предиката NOT IN (операция антисоединения, или ANTI JOIN).**\n* Подход 3 — с помощью LEFT JOIN.\n\n\n**Что требуется в ответе**\n\nОтвет должен содержать колонки:\n- **id** — идентификатор города;\n- **name** — название города.\n\n\nВыведи столбцы в указанном порядке.\n\nИспользуй таблицы:\n- w_city;\n- w_country.\n\n\n**Важно:** если подзапрос в `NOT IN` возвращает `NULL`, то при отсутствии совпадения результат проверки может стать `UNKNOWN`, и строка не попадёт в результат. Поэтому исключи `NULL` из подзапроса.\n\n",
+    "type": "markdown"
+  },
+  {
+    "exec": null,
+    "idx": 17,
+    "outputTexts": [],
+    "source": "%%sql_query cell_5_1\n-- Задача 5. Ячейка 1. SQL-запрос (черновик). Соединение postgres \n\n",
+    "type": "code"
+  },
+  {
+    "exec": 7,
+    "idx": 18,
+    "outputTexts": [
+      "\n\n✅Результат совпадает с выводом эталонного решения!✅\n\n",
+      "display_data"
+    ],
+    "source": "%%sql_query_submit cell_5_2\n--Проверка запроса для задачи 5. SQL-запрос (на проверку)\n\nSELECT\n    id,\n    name\nFROM w_city\nWHERE id NOT IN (\n    SELECT capital\n    FROM w_country\n    WHERE capital IS NOT NULL\n)\nORDER BY id;",
+    "type": "code"
+  },
+  {
+    "idx": 19,
+    "outputTexts": [],
+    "source": "### Задача 6. Поиск городов, не являющихся столицами, с помощью LEFT JOIN (баллы: 1)\n_БД: WORLD_\n\n**Условие задачи**\n\nНужно найти города, которые НЕ являются столицами.\nРешить задачу можно тремя способами. \n\nВ этой задаче используй подход 3.\n* Подход 1 — с помощью предиката NOT EXISTS (операция антисоединения, или ANTI JOIN).\n* Подход 2 — с помощью предиката NOT IN (операция антисоединения, или ANTI JOIN).\n* **Подход 3 — с помощью LEFT JOIN.**\n\n\n**Что требуется в ответе**\n\nОтвет должен содержать колонки:\n- **id** — идентификатор города;\n- **name** — название города.\n\n\nВыведи столбцы в указанном порядке.\n\nИспользуй таблицы:\n- w_city;\n- w_country.\n\n",
+    "type": "markdown"
+  },
+  {
+    "exec": null,
+    "idx": 20,
+    "outputTexts": [],
+    "source": "%%sql_query cell_6_1\n-- Задача 6. Ячейка 1. SQL-запрос (черновик). Соединение postgres \n\n",
+    "type": "code"
+  },
+  {
+    "exec": 8,
+    "idx": 21,
+    "outputTexts": [
+      "\n\n✅Результат совпадает с выводом эталонного решения!✅\n\n",
+      "display_data"
+    ],
+    "source": "%%sql_query_submit cell_6_2\n--Проверка запроса для задачи 6. SQL-запрос (на проверку)\n\nSELECT\n    c.id,\n    c.name\nFROM w_city c\nLEFT JOIN w_country co ON co.capital = c.id\nWHERE co.capital IS NULL\nORDER BY c.id;",
+    "type": "code"
+  },
+  {
+    "idx": 22,
+    "outputTexts": [],
+    "source": "### Задача 7. Поиск клиентов с высокой минимальной суммой заказа (баллы: 2)\n_БД: SHOP_\n\nБизнес-цель: для таргетированных акций нужно найти клиентов, чья минимальная сумма заказа (total_amount) из всех заказов клиента превышает среднюю сумму заказов по базе. Это выделит лояльных покупателей для предоставления скидок. \n\nНужно найти клиентов, у которых минимальная сумма из всех заказов превышает среднюю сумму заказов по базе. Используй скалярный подзапрос в `HAVING` для расчёта средней суммы заказа по базе.\n\n\n**Что требуется в ответе**  \n\nОтвет должен содержать колонки:\n- **first_name** — имя клиента;\n- **last_name** — фамилия клиента;\n- **email** — почта клиента.\n\n\nВыведи столбцы в указанном порядке.\n\nИспользуй таблицы:\n- shop_customers;\n- shop_orders.\n\n",
+    "type": "markdown"
+  },
+  {
+    "exec": null,
+    "idx": 23,
+    "outputTexts": [],
+    "source": "%%sql_query cell_7_1\n-- Задача 7. Ячейка 1. SQL-запрос (черновик). Соединение postgres \n\n",
+    "type": "code"
+  },
+  {
+    "exec": 11,
+    "idx": 24,
+    "outputTexts": [
+      "\n\n1. Проверка на количество строк:\nВерное количество строк (7062) ✅\n\n2. Проверка на количество и названия столбцов:\nВерное количество и названия столбцов ✅\n\n3. Проверка на типы данных столбцов:\nВерные типы данных ✅\n\n❌Несмотря на прохождение предыдущих этапов, в решении есть ошибки!❌\n\n",
+      "display_data"
+    ],
+    "source": "%%sql_query_submit cell_7_2\n--Проверка запроса для задачи 7. SQL-запрос (на проверку)\n\nSELECT\nc.first_name,\nc.last_name,\nc.email\nFROM shop_customers c\nJOIN shop_orders o ON o.customer_id = c.customer_id\nGROUP BY\nc.customer_id,\nc.first_name,\nc.last_name,\nc.email\nHAVING MIN(o.total_amount) > (\nSELECT AVG(total_amount)\nFROM shop_orders\n)\nORDER BY c.customer_id;",
+    "type": "code"
+  }
+]
